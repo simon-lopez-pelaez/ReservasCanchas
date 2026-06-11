@@ -1,0 +1,36 @@
+@model ReservasCanchasMVC.Models.Reserva
+
+@{
+    ViewData["Title"] = "Eliminar Reserva";
+}
+
+<div class="d-flex justify-content-center">
+    <div class="card shadow-sm w-50">
+        <div class="card-body">
+            <h3 class="card-title">🗑️ Eliminar Reserva</h3>
+            <p class="text-danger">¿Seguro que deseas eliminar esta reserva?</p>
+            <hr />
+            <dl class="row">
+                <dt class="col-sm-4">Nombre Cliente</dt>
+                <dd class="col-sm-8">@Model.NombreCliente</dd>
+
+                <dt class="col-sm-4">Tipo Cancha</dt>
+                <dd class="col-sm-8">@Model.TipoCancha</dd>
+
+                <dt class="col-sm-4">Fecha Reserva</dt>
+                <dd class="col-sm-8">@Model.FechaReserva</dd>
+
+                <dt class="col-sm-4">Confirmada</dt>
+                <dd class="col-sm-8">@(Model.Confirmada ? "Sí" : "No")</dd>
+            </dl>
+
+            <form asp-action="Delete">
+                <input type="hidden" asp-for="Id" />
+                <div class="d-flex justify-content-end gap-2">
+                    <button type="submit" class="btn btn-danger">Eliminar</button>
+                    <a class="btn btn-outline-secondary" asp-action="Index">Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

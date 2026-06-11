@@ -1,0 +1,31 @@
+@model ReservasCanchasMVC.Models.Reserva
+
+@{
+    ViewData["Title"] = "Detalles de Reserva";
+}
+
+<div class="d-flex justify-content-center">
+    <div class="card shadow-sm w-50">
+        <div class="card-body">
+            <h3 class="card-title">👁️ Detalles de Reserva</h3>
+            <hr />
+            <dl class="row">
+                <dt class="col-sm-4">Nombre Cliente</dt>
+                <dd class="col-sm-8">@Model.NombreCliente</dd>
+
+                <dt class="col-sm-4">Tipo Cancha</dt>
+                <dd class="col-sm-8">@Model.TipoCancha</dd>
+
+                <dt class="col-sm-4">Fecha Reserva</dt>
+                <dd class="col-sm-8">@Model.FechaReserva</dd>
+
+                <dt class="col-sm-4">Confirmada</dt>
+                <dd class="col-sm-8">@(Model.Confirmada ? "Sí" : "No")</dd>
+            </dl>
+
+            <div class="d-flex justify-content-end">
+                <a class="btn btn-outline-secondary" asp-action="Index">Volver</a>
+            </div>
+        </div>
+    </div>
+</div>

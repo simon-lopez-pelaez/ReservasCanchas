@@ -1,0 +1,39 @@
+@model IEnumerable<ReservasCanchasMVC.Models.Reserva>
+
+@{
+    ViewData["Title"] = "Lista de Reservas";
+}
+
+<h1>Reservas</h1>
+
+<p>
+    <a class="btn btn-primary" asp-action="Create">Crear nueva reserva</a>
+</p>
+
+<table class="table table-striped table-hover table-bordered">
+    <thead>
+        <tr>
+            <th>Nombre Cliente</th>
+            <th>Tipo Cancha</th>
+            <th>Fecha Reserva</th>
+            <th>Confirmada</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.NombreCliente</td>
+            <td>@item.TipoCancha</td>
+            <td>@item.FechaReserva.ToString("g")</td>
+            <td>@(item.Confirmada ? "Sí" : "No")</td>
+            <td>
+                <a class="btn btn-sm btn-primary" asp-action="Details" asp-route-id="@item.Id">Detalles</a>
+                <a class="btn btn-sm btn-warning" asp-action="Edit" asp-route-id="@item.Id">Editar</a>
+                <a class="btn btn-sm btn-danger" asp-action="Delete" asp-route-id="@item.Id">Eliminar</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
